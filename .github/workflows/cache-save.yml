@@ -76,6 +76,7 @@ jobs:
   measure:
     name: paired / ${{ matrix.sample }}
     runs-on: ubuntu-24.04
+    cache-mode: write-only
     # At this fixture size a normal save is seconds, not minutes. A slot that has
     # not returned after three minutes is a cache-service stall; the report can
     # discard the incomplete runner instead of letting the workflow wait for the

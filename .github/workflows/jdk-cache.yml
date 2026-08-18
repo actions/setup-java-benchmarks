@@ -114,6 +114,7 @@ jobs:
     name: Seed caches
     needs: prepare
     runs-on: ubuntu-24.04
+    cache-mode: write-only
     steps:
       - name: Check out benchmark repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -161,6 +162,7 @@ jobs:
     name: paired / ${{ matrix.sample }}
     needs: seed
     runs-on: ubuntu-24.04
+    cache-mode: read
     # A measurement job is a couple of minutes of work. Anything far beyond that
     # is a stalled cache download or JDK fetch rather than a slow measurement,
     # and the run should not wait six hours for the default timeout to notice.

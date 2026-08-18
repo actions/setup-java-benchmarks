@@ -47,6 +47,7 @@ jobs:
   probe:
     name: ${{ matrix.platform }} / replica ${{ matrix.replica }}
     runs-on: ${{ matrix.os }}
+    cache-mode: none
     timeout-minutes: 20
     strategy:
       fail-fast: false
